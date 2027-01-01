@@ -44,7 +44,7 @@ class QuizPageBody extends StatelessWidget {
             ],
           ),
           Text(
-            "$question = ?",
+            question,
             style: const TextStyle(
               fontSize: 24,
               color: natural,

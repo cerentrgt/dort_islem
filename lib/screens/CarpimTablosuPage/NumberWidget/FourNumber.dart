@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import '../CarpimTablosu.dart';
 
 class FourNumber extends StatefulWidget {
   const FourNumber({super.key});
@@ -21,8 +20,7 @@ class _FourNumberState extends State<FourNumber> {
           child: const Icon(Icons.arrow_back_ios_new),
           backgroundColor: Colors.teal,
           onPressed: () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => const CarpimTablosu()));
+            Navigator.pop(context);
           }),
       body: Container(
         height: double.infinity,

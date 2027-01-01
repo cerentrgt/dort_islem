@@ -1,7 +1,6 @@
 import 'package:dort_islem/screens/CarpimTablosuPage/NumberWidget/OneNumber.dart';
 import 'package:dort_islem/screens/CarpimTablosuPage/NumberWidget/ThreeNumber.dart';
 import 'package:flutter/material.dart';
-import '../homePage/MyHomePage/homePage/myHome.dart';
 import 'NumberWidget/EightNumber.dart';
 import 'NumberWidget/FiveNumber.dart';
 import 'NumberWidget/FourNumber.dart';
@@ -183,12 +182,7 @@ class CarpimTablosuBody extends StatelessWidget {
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const myHome(),
-                ),
-              );
+              Navigator.pop(context);
             },
             child: const Text(
               "Geri Dön",

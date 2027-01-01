@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
-import '../CarpimTablosu.dart';
 
 class EightNumber extends StatefulWidget {
   const EightNumber({super.key});
@@ -21,8 +20,7 @@ class _EightNumberState extends State<EightNumber> {
           elevation: 20,
           backgroundColor: Colors.teal,
           onPressed: () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => const CarpimTablosu()));
+            Navigator.pop(context);
           },
           child: const Icon(Icons.arrow_back_ios_new)),
       body: Container(

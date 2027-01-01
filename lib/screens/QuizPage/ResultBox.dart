@@ -1,4 +1,5 @@
-import 'package:dort_islem/screens/homePage/MyHomePage/homePage/myHome.dart';
+import 'package:dort_islem/screens/Stars.dart';
+import 'package:dort_islem/service/Records.dart';
 import 'package:flutter/material.dart';
 
 import '../../colors.dart';
@@ -7,19 +8,24 @@ class ResultBox extends StatelessWidget {
   const ResultBox(
       {super.key,
       required this.result,
+      required this.best,
+      required this.isRecord,
       required this.questionLength,
       required this.onPressed});
 
   final int result;
+  final int best;
+  final bool isRecord;
   final int questionLength;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true,
       backgroundColor: backgroundColor,
       content: Padding(
-        padding: const EdgeInsets.all(60),
+        padding: const EdgeInsets.symmetric(vertical: 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -46,6 +52,10 @@ class ResultBox extends StatelessWidget {
             ),
             const SizedBox(
               height: 20,
+            ),
+            Stars(count: starsFor(result, questionLength), size: 40),
+            const SizedBox(
+              height: 10,
             ),
             ElevatedButton(
               onPressed: () {},
@@ -75,23 +85,37 @@ class ResultBox extends StatelessWidget {
               style: const TextStyle(color: natural),
             ),
             const SizedBox(
+              height: 10,
+            ),
+            Text(
+              isRecord ? "Yeni rekor!" : "En iyi: $best/$questionLength",
+              style: TextStyle(
+                color: isRecord ? Colors.amber : natural,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(
               height: 25,
             ),
             GestureDetector(
               onTap: onPressed,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Icon(
-                    Icons.refresh_sharp,
-                    color: Colors.blue,
-                  ),
-                  Text(
-                    'Baştan Başla ',
-                    style: TextStyle(
-                        color: Colors.blue, fontSize: 20, letterSpacing: 1),
-                  ),
-                ],
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: const [
+                    Icon(
+                      Icons.refresh_sharp,
+                      color: Colors.blue,
+                    ),
+                    Text(
+                      'Baştan Başla ',
+                      style: TextStyle(
+                          color: Colors.blue, fontSize: 20, letterSpacing: 1),
+                    ),
+                  ],
+                ),
               ),
             ),
             const SizedBox(
@@ -100,22 +124,24 @@ class ResultBox extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () {
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => const myHome()));
+                Navigator.popUntil(context, (route) => route.isFirst);
               },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Icon(
-                    Icons.home,
-                    color: Colors.blue,
-                  ),
-                  Text(
-                    'Ana Menü',
-                    style: TextStyle(
-                        color: Colors.blue, fontSize: 20, letterSpacing: 1),
-                  ),
-                ],
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: const [
+                    Icon(
+                      Icons.home,
+                      color: Colors.blue,
+                    ),
+                    Text(
+                      'Ana Menü',
+                      style: TextStyle(
+                          color: Colors.blue, fontSize: 20, letterSpacing: 1),
+                    ),
+                  ],
+                ),
               ),
             )
           ],
