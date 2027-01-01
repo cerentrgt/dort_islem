@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../colors.dart';
-
 class QuizPageBody extends StatelessWidget {
   const QuizPageBody(
       {super.key,
@@ -16,8 +14,8 @@ class QuizPageBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.all(32),
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -31,23 +29,21 @@ class QuizPageBody extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Text(
-                "Soru = ${indexAction + 1} / $totalQuestion",
-                style: const TextStyle(
-                  fontSize: 24,
-                  color: natural,
-                ),
-              ),
-            ],
-          ),
           Text(
-            question,
-            style: const TextStyle(
-              fontSize: 24,
-              color: natural,
+            "Soru ${indexAction + 1} / $totalQuestion",
+            style: const TextStyle(fontSize: 18, color: Colors.white),
+          ),
+          const SizedBox(height: 12),
+          // Uzun sorular satıra bölünmek yerine küçülür.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              question,
+              style: const TextStyle(
+                fontSize: 40,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
           ),
         ],

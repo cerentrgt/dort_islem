@@ -13,6 +13,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Minik Matematik',
       debugShowCheckedModeBanner: false,
       // Ekranlar Material 2 renklerine göre tasarlandı.
       theme: ThemeData(useMaterial3: false),

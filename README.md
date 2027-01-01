@@ -1,4 +1,6 @@
-# Dört İşlem 🐱✏️
+# Minik Matematik 🐼🚀
+
+<img src="assets/icon/icon.png" width="120" alt="Minik Matematik ikonu: roketteki panda">
 
 Çocukların toplama, çıkarma, çarpma ve bölmeyi oynayarak çalışması için yapılmış bir Flutter uygulaması. Hesap açmak gerekmez ve sorular internetsiz üretilir.
 

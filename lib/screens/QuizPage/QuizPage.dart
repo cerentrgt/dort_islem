@@ -103,11 +103,13 @@ class _QuizPageState extends State<QuizPage> {
         backgroundColor: backgroundColor,
         shadowColor: Colors.transparent,
         actions: [
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Text(
-              "Skor $_score",
-              style: const TextStyle(fontSize: 20),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                "Skor $_score",
+                style: const TextStyle(fontSize: 20),
+              ),
             ),
           ),
         ],

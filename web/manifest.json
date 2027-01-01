@@ -1,11 +1,11 @@
 {
-    "name": "dort_islem",
-    "short_name": "dort_islem",
+    "name": "Minik Matematik",
+    "short_name": "Minik Matematik",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Çocuklar için dört işlem uygulaması.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
