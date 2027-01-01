@@ -6,7 +6,7 @@
 
 <p>
   <img src="docs/menu.jpg" width="220" alt="Ana menü: seviye seçimi ve yıldızlı test düğmeleri">
-  <img src="docs/test.jpg" width="220" alt="Çarpma testi: doğru şık yeşil, seçilen yanlış şık kırmızı">
+  <img src="docs/test.jpg" width="220" alt="Toplama testi: soru ve dört şık">
   <img src="docs/carpim-tablosu.jpg" width="220" alt="7'lerin çarpım tablosu">
 </p>
 
@@ -35,39 +35,6 @@
 | 10 | ⭐⭐⭐ |
 | 8-9 | ⭐⭐ |
 | 5-7 | ⭐ |
-
-## Çalıştırma
-
-[Flutter](https://docs.flutter.dev/get-started/install) kurulu olmalı. Proje Flutter 3.35 ile denendi.
-
-```sh
-git clone https://github.com/cerentrgt/dort_islem.git
-cd dort_islem
-flutter pub get
-flutter run
-```
-
-Windows'ta klonlarken "Filename too long" hatası alırsanız:
-
-```sh
-git clone -c core.longpaths=true https://github.com/cerentrgt/dort_islem.git
-```
-
-Testler için:
-
-```sh
-flutter test
-```
-
-## Kod yapısı
-
-| Dosya | Görevi |
-|---|---|
-| `lib/service/QuestionGenerator.dart` | Soruları üretir |
-| `lib/service/Level.dart` | Seviyelerin sayı aralıkları |
-| `lib/service/Records.dart` | Yıldız sınırları, rekorlar ve seçilen seviye |
-| `lib/screens/QuizPage/` | Bütün testlerin ortak ekranı ve sonuç penceresi |
-| `lib/screens/CarpimTablosuPage/` | Çarpım tablosu |
 
 ## Gizlilik
 
