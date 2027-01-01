@@ -1,5 +1,6 @@
+import 'package:dort_islem/screens/LevelPicker.dart';
 import 'package:dort_islem/screens/QuizPage/QuizPage.dart';
-import 'package:dort_islem/screens/TrueFalsePage/TrueFalsePage.dart';
+import 'package:dort_islem/screens/Stars.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
@@ -28,30 +29,36 @@ class _QuizHomeState extends State<QuizHome> {
                 Color(0xFF0C1FCB),
               ]),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: 250,
-              width: 250,
-              child: Lottie.asset("assets/animasyon/airballon.json"),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            const Text(
-              "Quize Hoşgeldiniz",
-              style: TextStyle(fontSize: 40, color: Colors.white),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            trueFalseSoru(),
-            const SizedBox(
-              height: 20,
-            ),
-            secmeliSoru(),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: 250,
+                width: 250,
+                child: Lottie.asset("assets/animasyon/airballon.json"),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              const Text(
+                "Quize Hoşgeldiniz",
+                style: TextStyle(fontSize: 40, color: Colors.white),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              const LevelPicker(),
+              const SizedBox(
+                height: 20,
+              ),
+              trueFalseSoru(),
+              const SizedBox(
+                height: 20,
+              ),
+              secmeliSoru(),
+            ],
+          ),
         ),
       ),
     );
@@ -71,14 +78,15 @@ class _QuizHomeState extends State<QuizHome> {
         Icons.assistant_outlined,
         color: Color.fromARGB(255, 233, 241, 245),
       ),
-      label: const Text(
-        "Doğru/Yanlış Sorular",
-        style: TextStyle(
-            fontStyle: FontStyle.italic, fontSize: 16, color: Colors.white),
-      ),
+      label: const QuizButtonLabel(
+          text: "Doğru/Yanlış Sorular", quizId: 'dogruYanlis'),
       onPressed: () {
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) => const TrueFalsePage()));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => QuizPage(
+                    quizId: 'dogruYanlis',
+                    createQuestions: (g) => g.dogruYanlis())));
       },
     );
   }
@@ -97,14 +105,13 @@ class _QuizHomeState extends State<QuizHome> {
         Icons.quiz_sharp,
         color: Color.fromARGB(255, 233, 241, 245),
       ),
-      label: const Text(
-        "Seçmeli Sorular",
-        style: TextStyle(
-            fontStyle: FontStyle.italic, fontSize: 16, color: Colors.white),
-      ),
+      label: const QuizButtonLabel(text: "Seçmeli Sorular", quizId: 'karisik'),
       onPressed: () {
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => const QuizPage()));
+            context,
+            MaterialPageRoute(
+                builder: (context) => QuizPage(
+                    quizId: 'karisik', createQuestions: (g) => g.karisik())));
       },
     );
   }

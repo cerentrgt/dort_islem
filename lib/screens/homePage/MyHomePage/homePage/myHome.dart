@@ -1,5 +1,4 @@
 import 'package:dort_islem/screens/QuizPage/QuizHome/QuizHome.dart';
-import 'package:dort_islem/screens/UserPage/UserPage.dart';
 import 'package:dort_islem/screens/homePage/MyHomePage/homePage/myHomePage.dart';
 import 'package:flutter/material.dart';
 
@@ -14,7 +13,6 @@ class _myHomeState extends State<myHome> {
   int _currentIndex = 0;
   List<Widget> body = [
     const myHomePage(),
-    const UserPage(),
     const QuizHome(),
   ];
 
@@ -40,11 +38,6 @@ class _myHomeState extends State<myHome> {
               label: "Sorular",
               icon: Icon(Icons.question_mark),
               backgroundColor: Colors.red),
-          BottomNavigationBarItem(
-            label: "Profil",
-            icon: Icon(Icons.theater_comedy_outlined),
-            backgroundColor: Colors.black,
-          ),
           BottomNavigationBarItem(
               label: "Quiz",
               icon: Icon(Icons.quiz),

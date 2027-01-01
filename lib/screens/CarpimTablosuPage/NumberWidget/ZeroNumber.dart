@@ -1,4 +1,3 @@
-import 'package:dort_islem/screens/CarpimTablosuPage/CarpimTablosu.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
@@ -21,8 +20,7 @@ class _ZeroNumberState extends State<ZeroNumber> {
           child: const Icon(Icons.arrow_back_ios_new),
           backgroundColor: Colors.teal,
           onPressed: () {
-            Navigator.push(context,
-                MaterialPageRoute(builder: (context) => const CarpimTablosu()));
+            Navigator.pop(context);
           }),
       body: Container(
         height: double.infinity,

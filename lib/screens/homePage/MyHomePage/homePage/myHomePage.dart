@@ -1,8 +1,7 @@
-import 'package:dort_islem/screens/BolmePage/BolmePage.dart';
-import 'package:dort_islem/screens/C%C4%B1karmaPage/CikarmaPage.dart';
 import 'package:dort_islem/screens/CarpimTablosuPage/CarpimTablosu.dart';
-import 'package:dort_islem/screens/CarpmaPage/CarpmaPage.dart';
-import 'package:dort_islem/screens/ToplamaPage/toplamaPage.dart';
+import 'package:dort_islem/screens/LevelPicker.dart';
+import 'package:dort_islem/screens/QuizPage/QuizPage.dart';
+import 'package:dort_islem/screens/Stars.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
@@ -39,6 +38,10 @@ class _myHomePageState extends State<myHomePage> {
                 height: 100,
                 width: 100,
                 child: Lottie.asset("assets/animasyon/kedi.json")),
+            const LevelPicker(),
+            SizedBox(
+              height: size.height * 0.03,
+            ),
             toplamaButton(),
             SizedBox(
               height: size.height * 0.05,
@@ -75,14 +78,13 @@ class _myHomePageState extends State<myHomePage> {
         Icons.add,
         color: Color.fromARGB(255, 233, 241, 245),
       ),
-      label: const Text(
-        "TOPLAMA ",
-        style: TextStyle(
-            fontStyle: FontStyle.italic, fontSize: 16, color: Colors.white),
-      ),
+      label: const QuizButtonLabel(text: "TOPLAMA ", quizId: 'toplama'),
       onPressed: () {
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) => const ToplamaPage()));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => QuizPage(
+                    quizId: 'toplama', createQuestions: (g) => g.toplama())));
       },
     );
   }
@@ -100,14 +102,13 @@ class _myHomePageState extends State<myHomePage> {
         Icons.exposure,
         color: Colors.white,
       ),
-      label: const Text(
-        "ÇIKARMA ",
-        style: TextStyle(
-            fontStyle: FontStyle.italic, fontSize: 16, color: Colors.white),
-      ),
+      label: const QuizButtonLabel(text: "ÇIKARMA ", quizId: 'cikarma'),
       onPressed: () {
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) => const CikarmaPage()));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => QuizPage(
+                    quizId: 'cikarma', createQuestions: (g) => g.cikarma())));
       },
     );
   }
@@ -125,14 +126,13 @@ class _myHomePageState extends State<myHomePage> {
         Icons.one_x_mobiledata,
         color: Colors.white,
       ),
-      label: const Text(
-        "ÇARPMA ",
-        style: TextStyle(
-            fontStyle: FontStyle.italic, fontSize: 16, color: Colors.white),
-      ),
+      label: const QuizButtonLabel(text: "ÇARPMA ", quizId: 'carpma'),
       onPressed: () {
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) => const CarpmaPage()));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => QuizPage(
+                    quizId: 'carpma', createQuestions: (g) => g.carpma())));
       },
     );
   }
@@ -150,14 +150,13 @@ class _myHomePageState extends State<myHomePage> {
         Icons.tonality,
         color: Colors.white,
       ),
-      label: const Text(
-        "BÖLME ",
-        style: TextStyle(
-            fontStyle: FontStyle.italic, fontSize: 16, color: Colors.white),
-      ),
+      label: const QuizButtonLabel(text: "BÖLME ", quizId: 'bolme'),
       onPressed: () {
-        Navigator.push(context,
-            MaterialPageRoute(builder: (context) => const BolmePage()));
+        Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => QuizPage(
+                    quizId: 'bolme', createQuestions: (g) => g.bolme())));
       },
     );
   }

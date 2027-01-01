@@ -1,6 +1,8 @@
-import 'package:dort_islem/models/dbConnect.dart';
 import 'package:dort_islem/models/questionModel.dart';
 import 'package:dort_islem/screens/QuizPage/OptionCard.dart';
+import 'package:dort_islem/service/Level.dart';
+import 'package:dort_islem/service/QuestionGenerator.dart';
+import 'package:dort_islem/service/Records.dart';
 import 'package:flutter/material.dart';
 
 import '../../colors.dart';
@@ -8,183 +10,139 @@ import 'NextButton.dart';
 import 'QuizPageBody.dart';
 import 'ResultBox.dart';
 
+/// Bütün testlerin ortak ekranı; hangi soruların geleceğini
+/// [createQuestions] belirler.
 class QuizPage extends StatefulWidget {
-  const QuizPage({super.key});
+  const QuizPage(
+      {super.key, required this.quizId, required this.createQuestions});
+
+  /// Rekorun saklandığı ad.
+  final String quizId;
+
+  final List<QuestionModel> Function(QuestionGenerator) createQuestions;
 
   @override
   State<QuizPage> createState() => _QuizPageState();
 }
 
 class _QuizPageState extends State<QuizPage> {
-  var db = DBConnect();
-
-  late Future _questions;
-
-  Future<List<QuestionModel>> getData() async {
-    return db.fetchQuestion();
-  }
+  late List<QuestionModel> _questions;
+  int _index = 0;
+  int _score = 0;
+  String? _selected;
 
   @override
   void initState() {
-    _questions = getData();
     super.initState();
+    _questions = widget.createQuestions(QuestionGenerator());
   }
 
-  int index = 0;
-  int score = 0;
-  bool isPressed = false;
-  bool isAlreadySelected = false;
-
-  void nextQuestion(int questionLength) {
-    if (index == questionLength - 1) {
+  void _nextQuestion() {
+    if (_selected == null) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(
+          behavior: SnackBarBehavior.floating,
+          duration: Duration(seconds: 2),
+          content: Text("Önce bir cevap seç"),
+        ));
+    } else if (_index == _questions.length - 1) {
+      final level = selectedLevel.value;
+      final isRecord = records.submit(widget.quizId, level, _score);
       showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => ResultBox(
-                result: score,
-                onPressed: startOver,
-                questionLength: questionLength,
-              ));
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => ResultBox(
+          result: _score,
+          best: records.best(widget.quizId, level),
+          isRecord: isRecord,
+          onPressed: _startOver,
+          questionLength: _questions.length,
+        ),
+      );
     } else {
-      if (isPressed) {
-        setState(() {
-          index++;
-          isPressed = false;
-          isAlreadySelected = false;
-        });
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            behavior: SnackBarBehavior.floating,
-            margin: EdgeInsets.symmetric(vertical: 20),
-            content: Text("Lütfen bekleyin soru yükleniyor")));
-      }
-    }
-  }
-
-  void checkAnswerAndUpdate(bool value) {
-    if (isAlreadySelected) {
-      return;
-    } else {
-      if (value == true) {
-        score++;
-      }
       setState(() {
-        isPressed = true;
-        isAlreadySelected = true;
+        _index++;
+        _selected = null;
       });
     }
   }
 
-  void startOver() {
+  void _select(String option) {
+    if (_selected != null) return;
     setState(() {
-      index = 0;
-      score = 0;
-      isPressed = false;
-      isAlreadySelected = false;
+      _selected = option;
+      if (_questions[_index].options[option]!) _score++;
+    });
+  }
+
+  void _startOver() {
+    setState(() {
+      _questions = widget.createQuestions(QuestionGenerator());
+      _index = 0;
+      _score = 0;
+      _selected = null;
     });
     Navigator.pop(context);
   }
 
+  /// Cevaptan sonra doğru şık yeşil, seçilen yanlış şık kırmızı olur.
+  Color _colorOf(String option, bool isCorrect) {
+    if (_selected == null) return natural;
+    if (isCorrect) return correct;
+    return option == _selected ? incorrect : natural;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-      future: _questions as Future<List<QuestionModel>>,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done) {
-          if (snapshot.hasError) {
-            return Center(
-              child: Text('${snapshot.error}'),
-            );
-          } else if (snapshot.hasData) {
-            var extractData = snapshot.data as List<QuestionModel>;
-            return Scaffold(
-              backgroundColor: backgroundColor,
-              body: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Column(
-                  children: [
-                    QuizPageBody(
-                        question: extractData[index].title,
-                        indexAction: index,
-                        totalQuestion: extractData.length),
-                    const Divider(
-                      color: natural,
-                    ),
-                    const SizedBox(
-                      height: 25,
-                    ),
-                    for (int i = 0; i < extractData[index].options.length; i++)
-                      GestureDetector(
-                        onTap: () => checkAnswerAndUpdate(
-                            extractData[index].options.values.toList()[i]),
-                        child: OptionCard(
-                          option: extractData[index].options.keys.toList()[i],
-                          color: isPressed
-                              ? extractData[index].options.values.toList()[i] ==
-                                      true
-                                  ? correct
-                                  : incorrect
-                              : natural,
-                        ),
-                      )
-                  ],
-                ),
-              ),
-              appBar: AppBar(
-                title: const Text("SORULAR"),
-                backgroundColor: backgroundColor,
-                shadowColor: Colors.transparent,
-                actions: [
-                  Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Text(
-                      "Skor $score",
-                      style: const TextStyle(fontSize: 20),
-                    ),
-                  ),
-                ],
-              ),
-              floatingActionButton: GestureDetector(
-                onTap: () => nextQuestion(extractData.length),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.0),
-                  child: NextButton(),
-                ),
-              ),
-              floatingActionButtonLocation:
-                  FloatingActionButtonLocation.centerFloat,
-            );
-          }
-        } else {
-          return Container(
-            color: const Color(0xFF4DA9FF),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: const [
-                  CircularProgressIndicator(),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Text(
-                    "Lütfen bekleyin sorular yükleniyor",
-                    style: TextStyle(
-                        color: Colors.white,
-                        decoration: TextDecoration.none,
-                        fontSize: 14),
-                  ),
-                ],
-              ),
+    final question = _questions[_index];
+    return Scaffold(
+      backgroundColor: backgroundColor,
+      appBar: AppBar(
+        title: const Text("SORULAR"),
+        backgroundColor: backgroundColor,
+        shadowColor: Colors.transparent,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.all(10),
+            child: Text(
+              "Skor $_score",
+              style: const TextStyle(fontSize: 20),
             ),
-          );
-        }
-
-        return const Center(
-          child: Text("Soru yok"),
-        );
-      },
+          ),
+        ],
+      ),
+      body: SingleChildScrollView(
+        // Alttaki düğme son şıkkın üstüne binmesin.
+        padding: const EdgeInsets.fromLTRB(10, 0, 10, 90),
+        child: Column(
+          children: [
+            QuizPageBody(
+              question: question.title,
+              indexAction: _index,
+              totalQuestion: _questions.length,
+            ),
+            const Divider(color: natural),
+            const SizedBox(height: 25),
+            for (final option in question.options.entries)
+              GestureDetector(
+                onTap: () => _select(option.key),
+                child: OptionCard(
+                  option: option.key,
+                  color: _colorOf(option.key, option.value),
+                ),
+              ),
+          ],
+        ),
+      ),
+      floatingActionButton: GestureDetector(
+        onTap: _nextQuestion,
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10.0),
+          child: NextButton(),
+        ),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }
