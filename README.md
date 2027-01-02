@@ -17,6 +17,7 @@
 - **Üç seviye:** Kolay, Orta ve Zor.
 - **Yıldız ve rekor:** Her test ve seviyenin en iyi skoru cihazda saklanır.
 - **Çarpım tablosu:** 0'dan 10'a kadar, sevimli hayvan animasyonlarıyla.
+- **Türkçe ve İngilizce:** telefonun dilini izler, ana sayfadan değişir.
 
 ### Seviyeler
 

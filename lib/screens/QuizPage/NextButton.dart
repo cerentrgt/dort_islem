@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../colors.dart';
+import '../../l10n/language.dart';
 
 class NextButton extends StatelessWidget {
   const NextButton({
@@ -16,8 +17,8 @@ class NextButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       padding: const EdgeInsets.symmetric(vertical: 16),
-      child: const Text(
-        "Sıradaki Soru",
+      child: Text(
+        "Sıradaki Soru".tr,
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 18),
       ),

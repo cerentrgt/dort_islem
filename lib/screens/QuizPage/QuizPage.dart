@@ -9,6 +9,7 @@ import '../../colors.dart';
 import 'NextButton.dart';
 import 'QuizPageBody.dart';
 import 'ResultBox.dart';
+import '../../l10n/language.dart';
 
 /// Bütün testlerin ortak ekranı; hangi soruların geleceğini
 /// [createQuestions] belirler.
@@ -41,10 +42,10 @@ class _QuizPageState extends State<QuizPage> {
     if (_selected == null) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(
+        ..showSnackBar(SnackBar(
           behavior: SnackBarBehavior.floating,
           duration: Duration(seconds: 2),
-          content: Text("Önce bir cevap seç"),
+          content: Text("Önce bir cevap seç".tr),
         ));
     } else if (_index == _questions.length - 1) {
       final level = selectedLevel.value;
@@ -99,7 +100,7 @@ class _QuizPageState extends State<QuizPage> {
     return Scaffold(
       backgroundColor: backgroundColor,
       appBar: AppBar(
-        title: const Text("SORULAR"),
+        title: Text("SORULAR".tr),
         backgroundColor: backgroundColor,
         shadowColor: Colors.transparent,
         actions: [
@@ -107,7 +108,7 @@ class _QuizPageState extends State<QuizPage> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
-                "Skor $_score",
+                'Skor {n}'.trWith({'n': _score}),
                 style: const TextStyle(fontSize: 20),
               ),
             ),

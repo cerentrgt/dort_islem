@@ -1,6 +1,7 @@
 import 'package:dort_islem/screens/QuizPage/QuizHome/QuizHome.dart';
 import 'package:dort_islem/screens/homePage/MyHomePage/homePage/myHomePage.dart';
 import 'package:flutter/material.dart';
+import '../../../../l10n/language.dart';
 
 class myHome extends StatefulWidget {
   const myHome({super.key});
@@ -33,9 +34,9 @@ class _myHomeState extends State<myHome> {
             _currentIndex = newIndex;
           });
         },
-        items: const [
+        items: [
           BottomNavigationBarItem(
-              label: "Sorular",
+              label: "Sorular".tr,
               icon: Icon(Icons.question_mark),
               backgroundColor: Colors.red),
           BottomNavigationBarItem(

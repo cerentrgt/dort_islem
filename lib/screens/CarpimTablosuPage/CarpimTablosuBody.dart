@@ -10,6 +10,7 @@ import 'NumberWidget/SixNumber.dart';
 import 'NumberWidget/TenNumber.dart';
 import 'NumberWidget/TwoNumber.dart';
 import 'NumberWidget/ZeroNumber.dart';
+import '../../l10n/language.dart';
 
 class CarpimTablosuBody extends StatelessWidget {
   const CarpimTablosuBody({super.key});
@@ -184,8 +185,8 @@ class CarpimTablosuBody extends StatelessWidget {
             onPressed: () {
               Navigator.pop(context);
             },
-            child: const Text(
-              "Geri Dön",
+            child: Text(
+              "Geri Dön".tr,
               style: TextStyle(fontSize: 25),
             ),
           ),

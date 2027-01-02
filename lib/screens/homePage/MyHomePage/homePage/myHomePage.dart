@@ -2,8 +2,10 @@ import 'package:dort_islem/screens/CarpimTablosuPage/CarpimTablosu.dart';
 import 'package:dort_islem/screens/LevelPicker.dart';
 import 'package:dort_islem/screens/QuizPage/QuizPage.dart';
 import 'package:dort_islem/screens/Stars.dart';
+import 'package:dort_islem/widgets/LanguageButton.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import '../../../../l10n/language.dart';
 
 class myHomePage extends StatefulWidget {
   const myHomePage({super.key});
@@ -34,10 +36,18 @@ class _myHomePageState extends State<myHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(
-                height: 100,
-                width: 100,
-                child: Lottie.asset("assets/animasyon/kedi.json")),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(width: 48),
+                Expanded(
+                  child: SizedBox(
+                      height: 100,
+                      child: Lottie.asset("assets/animasyon/kedi.json")),
+                ),
+                const LanguageButton(),
+              ],
+            ),
             const LevelPicker(),
             SizedBox(
               height: size.height * 0.03,
@@ -78,7 +88,7 @@ class _myHomePageState extends State<myHomePage> {
         Icons.add,
         color: Color.fromARGB(255, 233, 241, 245),
       ),
-      label: const QuizButtonLabel(text: "TOPLAMA ", quizId: 'toplama'),
+      label: QuizButtonLabel(text: "TOPLAMA ".tr, quizId: 'toplama'),
       onPressed: () {
         Navigator.push(
             context,
@@ -102,7 +112,7 @@ class _myHomePageState extends State<myHomePage> {
         Icons.exposure,
         color: Colors.white,
       ),
-      label: const QuizButtonLabel(text: "ÇIKARMA ", quizId: 'cikarma'),
+      label: QuizButtonLabel(text: "ÇIKARMA ".tr, quizId: 'cikarma'),
       onPressed: () {
         Navigator.push(
             context,
@@ -126,7 +136,7 @@ class _myHomePageState extends State<myHomePage> {
         Icons.one_x_mobiledata,
         color: Colors.white,
       ),
-      label: const QuizButtonLabel(text: "ÇARPMA ", quizId: 'carpma'),
+      label: QuizButtonLabel(text: "ÇARPMA ".tr, quizId: 'carpma'),
       onPressed: () {
         Navigator.push(
             context,
@@ -150,7 +160,7 @@ class _myHomePageState extends State<myHomePage> {
         Icons.tonality,
         color: Colors.white,
       ),
-      label: const QuizButtonLabel(text: "BÖLME ", quizId: 'bolme'),
+      label: QuizButtonLabel(text: "BÖLME ".tr, quizId: 'bolme'),
       onPressed: () {
         Navigator.push(
             context,
@@ -174,8 +184,8 @@ class _myHomePageState extends State<myHomePage> {
         Icons.app_registration_rounded,
         color: Colors.white,
       ),
-      label: const Text(
-        "ÇARPIM TABLOSU ",
+      label: Text(
+        "ÇARPIM TABLOSU ".tr,
         style: TextStyle(
             fontStyle: FontStyle.italic, fontSize: 16, color: Colors.white),
       ),

@@ -2,6 +2,7 @@ import 'package:dort_islem/service/Level.dart';
 import 'package:dort_islem/service/QuestionGenerator.dart';
 import 'package:dort_islem/service/Records.dart';
 import 'package:flutter/material.dart';
+import '../l10n/language.dart';
 
 class Stars extends StatelessWidget {
   const Stars({super.key, required this.count, this.size = 18});
@@ -12,7 +13,7 @@ class Stars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '$count yıldız',
+      label: '{n} yıldız'.trWith({'n': count}),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

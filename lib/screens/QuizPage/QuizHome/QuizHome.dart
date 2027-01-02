@@ -3,6 +3,7 @@ import 'package:dort_islem/screens/QuizPage/QuizPage.dart';
 import 'package:dort_islem/screens/Stars.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import '../../../l10n/language.dart';
 
 class QuizHome extends StatefulWidget {
   const QuizHome({super.key});
@@ -41,8 +42,8 @@ class _QuizHomeState extends State<QuizHome> {
               const SizedBox(
                 height: 20,
               ),
-              const Text(
-                "Quize Hoşgeldiniz",
+              Text(
+                "Quize hoş geldin".tr,
                 style: TextStyle(fontSize: 40, color: Colors.white),
               ),
               const SizedBox(
@@ -78,8 +79,8 @@ class _QuizHomeState extends State<QuizHome> {
         Icons.assistant_outlined,
         color: Color.fromARGB(255, 233, 241, 245),
       ),
-      label: const QuizButtonLabel(
-          text: "Doğru/Yanlış Sorular", quizId: 'dogruYanlis'),
+      label: QuizButtonLabel(
+          text: "Doğru/Yanlış Sorular".tr, quizId: 'dogruYanlis'),
       onPressed: () {
         Navigator.push(
             context,
@@ -105,7 +106,7 @@ class _QuizHomeState extends State<QuizHome> {
         Icons.quiz_sharp,
         color: Color.fromARGB(255, 233, 241, 245),
       ),
-      label: const QuizButtonLabel(text: "Seçmeli Sorular", quizId: 'karisik'),
+      label: QuizButtonLabel(text: "Seçmeli Sorular".tr, quizId: 'karisik'),
       onPressed: () {
         Navigator.push(
             context,

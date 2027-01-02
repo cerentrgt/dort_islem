@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:dort_islem/models/questionModel.dart';
 import 'package:dort_islem/service/Level.dart';
+import '../l10n/language.dart';
 
 class _Problem {
   final String text;
@@ -40,8 +41,8 @@ class QuestionGenerator {
       final shown =
           isTrue ? problem.answer : _wrongAnswers(problem.answer, 1).single;
       return MapEntry('${problem.text} = $shown', {
-        'Doğru': isTrue,
-        'Yanlış': !isTrue,
+        'Doğru'.tr: isTrue,
+        'Yanlış'.tr: !isTrue,
       });
     });
   }

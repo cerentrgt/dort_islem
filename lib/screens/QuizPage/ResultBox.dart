@@ -3,6 +3,7 @@ import 'package:dort_islem/service/Records.dart';
 import 'package:flutter/material.dart';
 
 import '../../colors.dart';
+import '../../l10n/language.dart';
 
 class ResultBox extends StatelessWidget {
   const ResultBox(
@@ -46,8 +47,8 @@ class ResultBox extends StatelessWidget {
             const SizedBox(
               height: 20,
             ),
-            const Text(
-              "Sonuç",
+            Text(
+              "Sonuç".tr,
               style: TextStyle(color: natural, fontSize: 22),
             ),
             const SizedBox(
@@ -78,17 +79,20 @@ class ResultBox extends StatelessWidget {
             ),
             Text(
               result == questionLength / 2
-                  ? "neredeyse"
+                  ? "Neredeyse!".tr
                   : result < questionLength / 2
-                      ? "Tekrar deneyin"
-                      : "Başarili",
+                      ? "Tekrar dene".tr
+                      : "Başarılı".tr,
               style: const TextStyle(color: natural),
             ),
             const SizedBox(
               height: 10,
             ),
             Text(
-              isRecord ? "Yeni rekor!" : "En iyi: $best/$questionLength",
+              isRecord
+                  ? "Yeni rekor!".tr
+                  : 'En iyi: {n}/{total}'
+                      .trWith({'n': best, 'total': questionLength}),
               style: TextStyle(
                 color: isRecord ? Colors.amber : natural,
                 fontSize: 18,
@@ -104,13 +108,13 @@ class ResultBox extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children: [
                     Icon(
                       Icons.refresh_sharp,
                       color: Colors.blue,
                     ),
                     Text(
-                      'Baştan Başla ',
+                      'Baştan Başla '.tr,
                       style: TextStyle(
                           color: Colors.blue, fontSize: 20, letterSpacing: 1),
                     ),
@@ -130,13 +134,13 @@ class ResultBox extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children: [
                     Icon(
                       Icons.home,
                       color: Colors.blue,
                     ),
                     Text(
-                      'Ana Menü',
+                      'Ana Menü'.tr,
                       style: TextStyle(
                           color: Colors.blue, fontSize: 20, letterSpacing: 1),
                     ),

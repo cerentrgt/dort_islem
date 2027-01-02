@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/language.dart';
 
 class QuizPageBody extends StatelessWidget {
   const QuizPageBody(
@@ -30,7 +31,8 @@ class QuizPageBody extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            "Soru ${indexAction + 1} / $totalQuestion",
+            'Soru {n} / {total}'
+                .trWith({'n': indexAction + 1, 'total': totalQuestion}),
             style: const TextStyle(fontSize: 18, color: Colors.white),
           ),
           const SizedBox(height: 12),
